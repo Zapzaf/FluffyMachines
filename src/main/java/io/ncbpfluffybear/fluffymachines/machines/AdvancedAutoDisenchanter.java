@@ -58,8 +58,10 @@ public class AdvancedAutoDisenchanter extends SlimefunItem implements EnergyNetC
     public static final int CAPACITY = 4096;
     private static final int PROCESS_TIME_TICKS = 60; // "Number of seconds", except 1 Slimefun "second" = 1.6 IRL seconds
 
-    private final ItemSetting<Boolean> useLevelLimit = new ItemSetting<>(this, "use-enchant-level-limit", false);
-    private final IntRangeSetting levelLimit = new IntRangeSetting(this, "enchant-level-limit", 0, 10, Short.MAX_VALUE);
+    private final ItemSetting<Boolean> useLevelLimit = new ItemSetting<>(this, "use-enchant-level-limit", true);
+    private final IntRangeSetting levelLimit = new IntRangeSetting(this, "enchant-level-limit", 0, 5, Short.MAX_VALUE);
+    // Limit on by default (5, the vanilla maximum): otherwise Infinity/Supreme gear (Sharpness 20+, Protection 20)
+    // could be turned into enchanted books and put on any item with an anvil.
     private static final Map<BlockPosition, Integer> progress = new HashMap<>();
 
     private static final ItemStack DEFAULT_SELECTION_ITEM = CustomItemStack.create(Material.ENCHANTED_BOOK,
