@@ -113,7 +113,7 @@ public class CargoManipulator extends SimpleSlimefunItem<ItemUseHandler> impleme
             for (int i = 0; i < 9; i++) { // Iterate through all slots in cargo filter
                 ItemStack menuItem = parentInventory.getItemInSlot(CARGO_SLOTS[i]);
                 if (menuItem != null) {
-                    filterItems[i] = new CustomItemStack(menuItem, 1);
+                    filterItems[i] = CustomItemStack.create(menuItem, 1);
                 } else {
                     filterItems[i] = null;
                 }
@@ -142,7 +142,7 @@ public class CargoManipulator extends SimpleSlimefunItem<ItemUseHandler> impleme
         // Get saved data
         JsonObject jsonData = nodeSettings.getFirstValue();
 
-        SlimefunItemStack savedNodeType = (SlimefunItemStack) SlimefunItem.getById(jsonData.get("id").getAsString()).getItem();
+        SlimefunItemStack savedNodeType = getNodeById(jsonData.get("id").getAsString());
         if (savedNodeType != nodeType) {
             Utils.send(p, "&cYou copied a " + savedNodeType.getDisplayName() +
                     " &cbut you are trying to modify a " + nodeType.getDisplayName() + "&c!");
@@ -187,7 +187,7 @@ public class CargoManipulator extends SimpleSlimefunItem<ItemUseHandler> impleme
                         playerItem.setAmount(playerItem.getAmount() - 1);
 
                         // Insert item into node menu
-                        nodeMenu.replaceExistingItem(CARGO_SLOTS[i], new CustomItemStack(playerItem, 1));
+                        nodeMenu.replaceExistingItem(CARGO_SLOTS[i], CustomItemStack.create(playerItem, 1));
                         break;
                     }
                 }
@@ -264,11 +264,25 @@ public class CargoManipulator extends SimpleSlimefunItem<ItemUseHandler> impleme
             return null;
         }
 
-        return (SlimefunItemStack) SlimefunItem.getById(blockId).getItem();
+        return getNodeById(blockId);
+    }
+
+    /**
+     * The cargo node item with this Slimefun id, or null if the id is not a cargo node this tool works with.
+     * (Slimefun items no longer hand out their SlimefunItemStack, so the nodes are matched by id.)
+     */
+    private static SlimefunItemStack getNodeById(String id) {
+        for (SlimefunItemStack node : new SlimefunItemStack[] {
+                SlimefunItems.CARGO_INPUT_NODE, SlimefunItems.CARGO_OUTPUT_NODE, SlimefunItems.CARGO_OUTPUT_NODE_2}) {
+            if (node.getItemId().equals(id)) {
+                return node;
+            }
+        }
+        return null;
     }
 
     private void createParticle(Block b, Color color) {
         Particle.DustOptions dustOption = new Particle.DustOptions(color, 1);
-        b.getLocation().getWorld().spawnParticle(Particle.REDSTONE, b.getLocation().add(0.5, 0.5, 0.5), 1, dustOption);
+        b.getLocation().getWorld().spawnParticle(Particle.DUST, b.getLocation().add(0.5, 0.5, 0.5), 1, dustOption);
     }
 }

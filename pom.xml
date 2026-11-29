@@ -8,15 +8,15 @@
     <version>1.0.0</version>
 
     <properties>
-        <maven.compiler.source>16</maven.compiler.source>
-        <maven.compiler.target>16</maven.compiler.target>
+        <maven.compiler.release>25</maven.compiler.release>
+        <maven.compiler.proc>full</maven.compiler.proc>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
     <repositories>
         <repository>
-            <id>paper-repo</id>
-            <url>https://repo.destroystokyo.com/repository/maven-public/</url>
+            <id>papermc</id>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
         </repository>
 
         <repository>
@@ -31,7 +31,7 @@
 
         <repository>
             <id>CodeMC</id>
-            <url>https://repo.codemc.org/repository/maven-public</url>
+            <url>https://repo.codemc.io/repository/maven-public</url>
         </repository>
     </repositories>
 
@@ -54,13 +54,13 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.9.0</version>
+                <version>3.16.0</version>
             </plugin>
 
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
-                <version>3.5.1</version>
+                <version>3.6.2</version>
                 <configuration>
                     <relocations>
                         <relocation>
@@ -98,16 +98,20 @@
 
     <dependencies>
         <dependency>
-            <groupId>org.spigotmc</groupId>
-            <artifactId>spigot-api</artifactId>
-            <version>1.16.3-R0.1-SNAPSHOT</version>
+            <groupId>io.papermc.paper</groupId>
+            <artifactId>paper-api</artifactId>
+            <version>26.3.build.249-stable</version>
             <scope>provided</scope>
         </dependency>
 
+        <!-- Zapzaf/Slimefun4 fork (experimental branch) with Minecraft 26.3 support.
+             JitPack cannot build it, so install the release jar locally first:
+             mvn install:install-file -Dfile=Slimefun-4.9-UNOFFICIAL-26.3.jar -DgroupId=com.github.Zapzaf
+                 -DartifactId=Slimefun4 -Dversion=4.9-UNOFFICIAL-26.3 -Dpackaging=jar -->
         <dependency>
-            <groupId>io.github.TheBusyBiscuit</groupId>
+            <groupId>com.github.Zapzaf</groupId>
             <artifactId>Slimefun4</artifactId>
-            <version>RC-37</version>
+            <version>4.9-UNOFFICIAL-26.3</version>
             <scope>provided</scope>
         </dependency>
 
@@ -141,7 +145,7 @@
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>1.18.20</version>
+            <version>1.18.48</version>
             <scope>provided</scope>
         </dependency>
 
